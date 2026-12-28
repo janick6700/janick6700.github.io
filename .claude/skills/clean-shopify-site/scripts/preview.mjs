@@ -20,11 +20,11 @@ const schema=n=>JSON.parse(fs.readFileSync(`${T}/sections/${n}.liquid`,'utf8').m
 const img=s=>({src:'assets/'+s});
 const mk=(id,title,url,price,imgs,vs)=>{const variants=vs.map((o,i)=>({id:id*10+i,title:o,options:[o],available:true,featured_media:{id:null},price,compare_at_price:null}));
  return {id,title,url,price,price_min:price,price_varies:false,featured_image:img(imgs[0]),media:imgs.map((s,i)=>({id:id*100+i,media_type:'image',...img(s)})),variants,selected_or_first_available_variant:variants[0],has_only_default_variant:vs.length<2,options_with_values:[{name:'Maat',position:1,selected_value:vs[0],values:vs}],description:''}};
-const set=mk(1,'The Golden Set','#product',3495,['foto-set.jpg','foto-hero.jpg','foto-satijn.jpg','foto-avond.jpg','foto-ochtend.jpg'],['Regular','Long & Thick']);
-const duo=mk(2,'The Golden Duo','#collectie',5495,['foto-duo.jpg'],['Eén']);
+const set=mk(1,'The Golden Set','#product',2495,['foto-set.jpg','foto-hero.jpg','foto-satijn.jpg','foto-avond.jpg','foto-ochtend.jpg'],['Regular','Long & Thick']);
+const duo=mk(2,'The Golden Duo','#collectie',3995,['foto-duo.jpg'],['Eén']);
 const menu={links:[{title:'The Golden Set',url:'#product'},{title:'Alle producten',url:'#collectie'},{title:'Zo werkt het',url:'#zo-werkt-het'}]};
 const g=cart=>({shop:{name:'Soleine',enabled_payment_types:[]},request:{locale:{iso_code:'nl'}},routes:{root_url:'#home',cart_url:'#mand',search_url:'#collectie',all_products_collection_url:'#collectie'},settings:{instagram:'',tiktok:''},product:set,cart,collection:{handle:'all',products:[set,duo]},paginate:{pages:1}});
-const vol={item_count:1,total_price:3495,items:[{url:'#product',image:img('foto-set.jpg'),product:set,variant:set.variants[0],quantity:1,final_line_price:3495,url_to_remove:'#leeg'}]};
+const vol={item_count:1,total_price:2495,items:[{url:'#product',image:img('foto-set.jpg'),product:set,variant:set.variants[0],quantity:1,final_line_price:2495,url_to_remove:'#leeg'}]};
 async function sec(id,s,ctx,extra={}){const sc=schema(s.type);const d=Object.fromEntries((sc.settings||[]).filter(x=>x.id).map(x=>[x.id,x.default]));const st={...d,...s.settings,...extra};if(sc.settings?.some(x=>x.id==='menu'))st.menu=menu;if(st.link)st.link='#product';
  const blocks=(s.block_order||[]).map(b=>({id:b,...s.blocks[b],shopify_attributes:''}));
  return `<div id="shopify-section-${id}">${await e.parseAndRender(fs.readFileSync(`${T}/sections/${s.type}.liquid`,'utf8'),{...ctx,section:{id,settings:st,blocks}})}</div>`}
@@ -62,7 +62,7 @@ fs.writeFileSync(OUT+'/preview.js',`// Alleen voor dit voorbeeld: wisselt tussen
   const mand = document.querySelector('[data-view=mand]'), aantal = mand.querySelector('input');
   const reken = () => {
     inMand = Math.max(0, parseInt(aantal.value, 10) || 0); tel(inMand);
-    mand.querySelector('.regel > span').textContent = mand.querySelector('.groot span:last-child').textContent = euro(inMand * 34.95);
+    mand.querySelector('.regel > span').textContent = mand.querySelector('.groot span:last-child').textContent = euro(inMand * 24.95);
     if (!inMand) toon('leeg');
   };
   aantal.addEventListener('change', reken);
