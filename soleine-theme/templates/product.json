@@ -1,0 +1,97 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "lead": "Draai in. Slaap. Word wakker met krullen.",
+        "express": true
+      },
+      "blocks": {
+        "info_1": {
+          "type": "info",
+          "settings": {
+            "title": "Wat zit erin",
+            "text": "<ul><li>1 satijnen krulband</li><li>2 scrunchies</li><li>1 haarklem</li><li>1 bewaarzakje</li></ul>"
+          }
+        },
+        "info_2": {
+          "type": "info",
+          "settings": {
+            "title": "Welke maat",
+            "text": "<p>Regular voor haar tot op of net over je schouders. Long & Thick voor langer of heel dik haar.</p>"
+          }
+        },
+        "info_3": {
+          "type": "info",
+          "settings": {
+            "title": "Materiaal en wassen",
+            "text": "<p>Satijn van polyester met een zachte vulling. Was met de hand op lage temperatuur en laat plat drogen.</p>"
+          }
+        },
+        "info_4": {
+          "type": "info",
+          "settings": {
+            "title": "Productveiligheid",
+            "text": ""
+          }
+        }
+      },
+      "block_order": [
+        "info_1",
+        "info_2",
+        "info_3",
+        "info_4"
+      ]
+    },
+    "stappen": {
+      "type": "stappen",
+      "settings": {
+        "heading": "Zo werkt het"
+      },
+      "blocks": {
+        "stap_1": {
+          "type": "stap",
+          "settings": {
+            "title": "Leg",
+            "text": "Begin met droog of bijna droog haar. Leg de band als een diadeem over je hoofd.",
+            "alt": "Satijnen krulband ligt over de kruin, het haar hangt los"
+          }
+        },
+        "stap_2": {
+          "type": "stap",
+          "settings": {
+            "title": "Draai",
+            "text": "Wikkel je haar lok voor lok om de band, van je gezicht af.",
+            "alt": "Handen wikkelen een lok haar om de krulband"
+          }
+        },
+        "stap_3": {
+          "type": "stap",
+          "settings": {
+            "title": "Slaap",
+            "text": "Maak de uiteinden vast met de scrunchies en ga naar bed.",
+            "alt": "Al het haar is om de band gewikkeld en vastgezet met scrunchies"
+          }
+        },
+        "stap_4": {
+          "type": "stap",
+          "settings": {
+            "title": "Schud",
+            "text": "Trek de band eruit en kam je krullen los met je vingers.",
+            "alt": "Losse golven, een hand kamt door het haar"
+          }
+        }
+      },
+      "block_order": [
+        "stap_1",
+        "stap_2",
+        "stap_3",
+        "stap_4"
+      ]
+    }
+  },
+  "order": [
+    "main",
+    "stappen"
+  ]
+}

@@ -1,0 +1,13 @@
+<section class="lijst">
+  <h1>{{ 'search.title' | t }}</h1>
+  <form class="zoek" action="{{ routes.search_url }}" role="search"><label for="zoek">{{ 'search.label' | t }}</label><input id="zoek" type="search" name="q" value="{{ search.terms | escape }}"><button class="knop" type="submit">{{ 'search.submit' | t }}</button></form>
+  {%- if search.performed -%}
+    {%- assign terms = search.terms | escape -%}
+    {%- paginate search.results by 24 -%}
+    {%- if search.results_count == 0 -%}<p>{{ 'search.none' | t: terms: terms }}</p>{%- else -%}<p>{{ 'search.results' | t: count: search.results_count, terms: terms }}</p>{%- endif -%}
+    <div class="kaarten">{% for item in search.results %}{% if item.object_type == 'product' %}{% render 'kaart', product: item %}{% else %}<a class="kaart" href="{{ item.url }}">{{ item.title }}</a>{% endif %}{% endfor %}</div>
+    {% render 'paginering', paginate: paginate %}
+    {%- endpaginate -%}
+  {%- endif -%}
+</section>
+{% schema %}{"name":"Zoeken","settings":[]}{% endschema %}

@@ -1,0 +1,162 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "heading": "Wake up golden.",
+        "text": "Een satijnen krulband voor krullen zonder hitte. Draai in, slaap, klaar.",
+        "button": "Bekijk The Golden Set",
+        "link": "shopify://collections/all",
+        "alt": "Beige satijnen krulband met twee scrunchies en een haarklem op wit linnen"
+      }
+    },
+    "nacht": {
+      "type": "avond-ochtend",
+      "settings": {
+        "from": "22:30",
+        "to": "07:00",
+        "evening_title": "Vijf minuten indraaien",
+        "evening_text": "Jij gaat slapen. De band doet de rest.",
+        "morning_title": "Losschudden en gaan",
+        "morning_text": "Geen krultang, geen haast.",
+        "evening_alt": "Avond: lang bruin haar gewikkeld om een satijnen krulband",
+        "morning_alt": "Ochtend: hetzelfde haar in losse golven"
+      }
+    },
+    "set": {
+      "type": "uitgelicht",
+      "settings": {
+        "fallback": "foto-set.jpg",
+        "alt": "The Golden Set: krulband, twee scrunchies, haarklem en bewaarzakje",
+        "heading": "The Golden Set",
+        "text": "<p>Alles voor je eerste nacht: de krulband, twee scrunchies, een haarklem en een bewaarzakje.</p><p>In twee maten: Regular, en Long & Thick voor lang of dik haar.</p>",
+        "button": "Kies je maat"
+      }
+    },
+    "materiaal": {
+      "type": "materiaal",
+      "settings": {
+        "heading": "Zacht genoeg om op te slapen",
+        "text": "Glad satijn om een zachte vulling, zonder harde kern.",
+        "alt": "Close-up van champagnekleurig satijn met een fijne naad"
+      }
+    },
+    "stappen": {
+      "type": "stappen",
+      "settings": {
+        "heading": "Zo werkt het"
+      },
+      "blocks": {
+        "stap_1": {
+          "type": "stap",
+          "settings": {
+            "title": "Leg",
+            "text": "Begin met droog of bijna droog haar. Leg de band als een diadeem over je hoofd.",
+            "alt": "Satijnen krulband ligt over de kruin, het haar hangt los"
+          }
+        },
+        "stap_2": {
+          "type": "stap",
+          "settings": {
+            "title": "Draai",
+            "text": "Wikkel je haar lok voor lok om de band, van je gezicht af.",
+            "alt": "Handen wikkelen een lok haar om de krulband"
+          }
+        },
+        "stap_3": {
+          "type": "stap",
+          "settings": {
+            "title": "Slaap",
+            "text": "Maak de uiteinden vast met de scrunchies en ga naar bed.",
+            "alt": "Al het haar is om de band gewikkeld en vastgezet met scrunchies"
+          }
+        },
+        "stap_4": {
+          "type": "stap",
+          "settings": {
+            "title": "Schud",
+            "text": "Trek de band eruit en kam je krullen los met je vingers.",
+            "alt": "Losse golven, een hand kamt door het haar"
+          }
+        }
+      },
+      "block_order": [
+        "stap_1",
+        "stap_2",
+        "stap_3",
+        "stap_4"
+      ]
+    },
+    "duo": {
+      "type": "uitgelicht",
+      "settings": {
+        "fallback": "foto-duo.jpg",
+        "alt": "Witte cadeaudoos met een beige en een bruine krulband",
+        "heading": "The Golden Duo",
+        "text": "<p>Twee sets in één doos. Eén voor jou, één voor haar.</p>",
+        "button": "Bekijk de Duo",
+        "flip": true,
+        "tint": true
+      }
+    },
+    "vragen": {
+      "type": "vragen",
+      "settings": {
+        "heading": "Goed om te weten"
+      },
+      "blocks": {
+        "vraag_1": {
+          "type": "vraag",
+          "settings": {
+            "question": "Is het echte zijde?",
+            "answer": "<p>Nee, het is satijn van polyester. Dat voelt glad aan en is makkelijk te wassen.</p>"
+          }
+        },
+        "vraag_2": {
+          "type": "vraag",
+          "settings": {
+            "question": "Welke maat heb ik nodig?",
+            "answer": "<p>Kies Regular voor haar tot op je schouders of net eroverheen. Is je haar langer of heel dik, kies dan Long & Thick.</p>"
+          }
+        },
+        "vraag_3": {
+          "type": "vraag",
+          "settings": {
+            "question": "Werkt het bij elk haartype?",
+            "answer": "<p>Het resultaat verschilt per haartype. Steil haar houdt de krul vaak beter vast met een beetje mousse.</p>"
+          }
+        },
+        "vraag_4": {
+          "type": "vraag",
+          "settings": {
+            "question": "Moet mijn haar nat zijn?",
+            "answer": "<p>Nee. Begin met droog of bijna droog haar. Nat haar droogt ’s nachts niet goed op en krult daardoor minder.</p>"
+          }
+        },
+        "vraag_5": {
+          "type": "vraag",
+          "settings": {
+            "question": "Kan ik het terugsturen?",
+            "answer": "<p>Ja, je kunt je bestelling binnen 14 dagen na ontvangst herroepen.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "vraag_1",
+        "vraag_2",
+        "vraag_3",
+        "vraag_4",
+        "vraag_5"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "nacht",
+    "set",
+    "materiaal",
+    "stappen",
+    "duo",
+    "vragen"
+  ]
+}

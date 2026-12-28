@@ -1,0 +1,9 @@
+<a class="kaart" href="{{ product.url }}">
+  <span class="kaart-foto">
+    {%- if product.featured_image -%}
+      {{ product.featured_image | image_url: width: 1000 | image_tag: widths: '400,700,1000', sizes: '(min-width: 800px) 33vw, 100vw', loading: 'lazy' }}
+    {%- endif -%}
+  </span>
+  <span class="kaart-tekst"><span>{{ product.title }}</span>
+  <span>{% if product.price_varies %}{% assign p = product.price_min | money %}{{ 'product.from' | t: price: p }}{% else %}{% render 'prijs', item: product %}{% endif %}</span></span>
+</a>

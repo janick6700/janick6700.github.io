@@ -1,0 +1,16 @@
+<header class="kop">
+  <details class="kop-menu">
+    <summary>{{ 'general.menu' | t }}</summary>
+    <nav aria-label="{{ 'general.menu' | t }}">
+      {%- for link in section.settings.menu.links -%}<a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title }}</a>{%- endfor -%}
+      <a href="{{ routes.search_url }}">{{ 'general.search' | t }}</a>
+    </nav>
+  </details>
+  <a class="merk" href="{{ routes.root_url }}">
+    {%- if section.settings.logo -%}{{ section.settings.logo | image_url: width: 400 | image_tag: alt: shop.name }}{%- else -%}{{ shop.name | downcase }}{%- endif -%}
+  </a>
+  <a class="kop-mand" href="{{ routes.cart_url }}" aria-label="{{ 'cart.open' | t: count: cart.item_count }}">{{ 'cart.title' | t }}<span class="teller"{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span></a>
+</header>
+{% schema %}
+{"name":"Kop","settings":[{"type":"link_list","id":"menu","label":"Menu","default":"main-menu"},{"type":"image_picker","id":"logo","label":"Logo","info":"Leeg laten toont de winkelnaam in kleine letters."}]}
+{% endschema %}

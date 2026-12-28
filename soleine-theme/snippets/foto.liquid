@@ -1,0 +1,6 @@
+{%- comment -%} Toont de gekozen foto, of anders de voorbeeldfoto uit het thema. {%- endcomment -%}
+{%- if image != blank -%}
+  {{ image | image_url: width: 2000 | image_tag: widths: '400,700,1000,1400,2000', sizes: sizes, loading: loading, class: class, alt: alt }}
+{%- else -%}
+  <img src="{{ fallback | asset_url }}" alt="{{ alt | escape }}" width="{{ width }}" height="{{ height }}" loading="{{ loading }}"{% if loading == 'eager' %} fetchpriority="high"{% endif %} class="{{ class }}">
+{%- endif -%}

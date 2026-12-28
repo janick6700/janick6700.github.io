@@ -1,0 +1,29 @@
+<section class="mand">
+  <h1>{{ 'cart.title' | t }}</h1>
+  {%- if cart.item_count == 0 -%}
+    <p>{{ 'cart.empty' | t }}</p><a class="knop" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a>
+  {%- else -%}
+  <form action="{{ routes.cart_url }}" method="post" data-mand>
+    {%- for item in cart.items -%}
+    <div class="regel">
+      <a href="{{ item.url }}" tabindex="-1" aria-hidden="true">{% if item.image %}{{ item.image | image_url: width: 300 | image_tag: loading: 'lazy', alt: '' }}{% endif %}</a>
+      <div>
+        <a href="{{ item.url }}">{{ item.product.title }}</a>
+        {% unless item.product.has_only_default_variant %}<p class="klein">{{ item.variant.title }}</p>{% endunless %}
+        <label class="sr" for="aantal-{{ forloop.index }}">{{ 'cart.quantity_of' | t: title: item.product.title | escape }}</label>
+        <input id="aantal-{{ forloop.index }}" type="number" name="updates[]" value="{{ item.quantity }}" min="0" inputmode="numeric">
+        <a class="klein" href="{{ item.url_to_remove }}" aria-label="{{ 'cart.remove_item' | t: title: item.product.title | escape }}">{{ 'cart.remove' | t }}</a>
+      </div>
+      <span>{{ item.final_line_price | money }}</span>
+    </div>
+    {%- endfor -%}
+    <div class="totaal">
+      <button class="link" type="submit" name="update">{{ 'cart.update' | t }}</button>
+      <p class="groot"><span>{{ 'cart.subtotal' | t }}</span> <span>{{ cart.total_price | money }}</span></p>
+      <p class="klein">{{ 'cart.taxes' | t }}</p>
+      <button class="knop breed" type="submit" name="checkout">{{ 'cart.checkout' | t }}</button>
+    </div>
+  </form>
+  {%- endif -%}
+</section>
+{% schema %}{"name":"Winkelmand","settings":[]}{% endschema %}

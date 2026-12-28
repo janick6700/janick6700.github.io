@@ -1,0 +1,24 @@
+{%- liquid
+  assign product = section.settings.product
+  assign link = section.settings.link | default: product.url | default: routes.all_products_collection_url
+-%}
+<section class="uitgelicht{% if section.settings.flip %} om{% endif %}{% if section.settings.tint %} tint{% endif %}">
+  <div class="uitgelicht-foto">{% render 'foto', image: section.settings.image, fallback: section.settings.fallback, width: 1000, height: 1000, alt: section.settings.alt, loading: 'lazy', sizes: '(min-width: 800px) 50vw, 100vw' %}</div>
+  <div class="uitgelicht-tekst">
+    <h2>{{ section.settings.heading }}</h2>
+    {{ section.settings.text }}
+    {% if product != blank %}<p class="groot">{% render 'prijs', item: product %}</p>{% endif %}
+    {% if section.settings.button != blank %}<a class="knop" href="{{ link }}">{{ section.settings.button }}</a>{% endif %}
+  </div>
+</section>
+{% schema %}
+{"name":"Foto met tekst","settings":[
+{"type":"image_picker","id":"image","label":"Foto"},
+{"type":"select","id":"fallback","label":"Voorbeeldfoto","default":"foto-set.jpg","options":[{"value":"foto-set.jpg","label":"Set"},{"value":"foto-duo.jpg","label":"Duo"},{"value":"foto-satijn.jpg","label":"Satijn"}]},
+{"type":"text","id":"alt","label":"Beschrijving van de foto"},
+{"type":"text","id":"heading","label":"Titel"},{"type":"richtext","id":"text","label":"Tekst"},
+{"type":"product","id":"product","label":"Product","info":"Toont de prijs en koppelt de knop."},
+{"type":"text","id":"button","label":"Knop"},{"type":"url","id":"link","label":"Link","info":"Leeg laten koppelt naar het product."},
+{"type":"checkbox","id":"flip","label":"Foto rechts","default":false},{"type":"checkbox","id":"tint","label":"Beige achtergrond","default":false}],
+"presets":[{"name":"Foto met tekst"}]}
+{% endschema %}

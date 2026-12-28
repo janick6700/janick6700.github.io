@@ -1,0 +1,16 @@
+<footer class="voet">
+  <p class="voet-merk">{{ shop.name | downcase }}</p>
+  {% if section.settings.text != blank %}<p class="voet-tekst">{{ section.settings.text }}</p>{% endif %}
+  <nav aria-label="{{ shop.name }}">
+    {%- for link in section.settings.menu.links -%}<a href="{{ link.url }}">{{ link.title }}</a>{%- endfor -%}
+    {%- if settings.instagram != blank -%}<a href="{{ settings.instagram }}">Instagram</a>{%- endif -%}
+    {%- if settings.tiktok != blank -%}<a href="{{ settings.tiktok }}">TikTok</a>{%- endif -%}
+  </nav>
+  {%- if shop.enabled_payment_types.size > 0 -%}
+  <div class="betaal" role="group" aria-label="{{ 'footer.payment' | t }}">{% for type in shop.enabled_payment_types %}{{ type | payment_type_svg_tag }}{% endfor %}</div>
+  {%- endif -%}
+  <small>© {{ 'now' | date: '%Y' }} {{ shop.name }}</small>
+</footer>
+{% schema %}
+{"name":"Voet","settings":[{"type":"text","id":"text","label":"Tekst"},{"type":"link_list","id":"menu","label":"Menu","default":"footer"}]}
+{% endschema %}

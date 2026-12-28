@@ -1,0 +1,16 @@
+[
+  {"name":"theme_info","theme_name":"Soleine","theme_version":"1.0.0","theme_author":"Soleine","theme_documentation_url":"https://help.shopify.com/manual/online-store/themes","theme_support_url":"https://help.shopify.com"},
+  {"name":"Kleuren","settings":[
+    {"type":"color","id":"color_white","label":"Wit (achtergrond)","default":"#ffffff"},
+    {"type":"color","id":"color_linen","label":"Linnen (rustig vlak)","default":"#f7f2ec"},
+    {"type":"color","id":"color_sand","label":"Zand (lijnen en vlakken)","default":"#e6dacc"},
+    {"type":"color","id":"color_clay","label":"Klei (avondkleur)","default":"#c9b19a"},
+    {"type":"color","id":"color_brown","label":"Bruin (zachte tekst)","default":"#6f5341"},
+    {"type":"color","id":"color_espresso","label":"Espresso (tekst en knoppen)","default":"#35251c"}
+  ]},
+  {"name":"Merk","settings":[
+    {"type":"image_picker","id":"favicon","label":"Favicon"},
+    {"type":"url","id":"instagram","label":"Instagram-link"},
+    {"type":"url","id":"tiktok","label":"TikTok-link"}
+  ]}
+]

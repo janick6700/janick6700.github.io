@@ -1,0 +1,12 @@
+{
+  "general":{"skip":"Naar de inhoud","menu":"Menu","home":"Home","search":"Zoeken","close":"Sluiten","previous":"Vorige","next":"Volgende","pagination":"Pagina's"},
+  "cart":{"title":"Winkelmand","open":{"one":"Winkelmand, {{ count }} product","other":"Winkelmand, {{ count }} producten"},"empty":"Je winkelmand is nog leeg.","continue":"Verder winkelen","quantity":"Aantal","quantity_of":"Aantal van {{ title }}","remove":"Verwijderen","remove_item":"Verwijder {{ title }}","update":"Aantal bijwerken","subtotal":"Subtotaal","taxes":"Inclusief btw. Verzendkosten zie je bij het afrekenen.","checkout":"Afrekenen"},
+  "product":{"add":"In winkelmand","sold_out":"Uitverkocht","unavailable":"Niet beschikbaar","quantity":"Aantal","taxes":"Inclusief btw","from":"vanaf {{ price }}","sale":"Nu","regular":"Eerst","photos":"Foto's van {{ title }}","photo":"Foto {{ number }}"},
+  "collection":{"empty":"Hier staan nog geen producten.","all":"Alle producten"},
+  "search":{"title":"Zoeken","label":"Waar zoek je naar?","submit":"Zoek","none":"Niets gevonden voor \"{{ terms }}\". Probeer een ander woord.","results":{"one":"{{ count }} resultaat voor \"{{ terms }}\"","other":"{{ count }} resultaten voor \"{{ terms }}\""}},
+  "not_found":{"title":"Deze pagina bestaat niet","text":"De link is verlopen of verkeerd getypt.","button":"Bekijk alle producten"},
+  "password":{"enter":"Heb je een wachtwoord?","label":"Wachtwoord","submit":"Open de winkel"},
+  "blog":{"empty":"Nog geen artikelen.","read":"Lees verder"},
+  "footer":{"payment":"Betaalmethoden"},
+  "gift_card":{"title":"Je cadeaubon","code":"Code","balance":"Tegoed","expires":"Geldig tot {{ date }}","shop":"Naar de winkel"}
+}

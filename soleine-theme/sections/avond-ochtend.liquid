@@ -1,0 +1,27 @@
+<section class="nacht" data-nacht data-van="{{ section.settings.from }}" data-tot="{{ section.settings.to }}">
+  <div class="nacht-vast">
+    <div class="nacht-tekst">
+      <p class="klok" aria-hidden="true">{{ section.settings.to }}</p>
+      <div class="nacht-regels">
+        <div class="avond"><h2>{{ section.settings.evening_title }}</h2><p>{{ section.settings.evening_text }}</p></div>
+        <div class="ochtend"><h2>{{ section.settings.morning_title }}</h2><p>{{ section.settings.morning_text }}</p></div>
+      </div>
+    </div>
+    <div class="nacht-beeld">
+      {% render 'foto', image: section.settings.evening_image, fallback: 'foto-avond.jpg', width: 900, height: 1598, alt: section.settings.evening_alt, loading: 'lazy', sizes: '(min-width: 800px) 40vw, 90vw' %}
+      {% render 'foto', image: section.settings.morning_image, fallback: 'foto-ochtend.jpg', width: 900, height: 1598, alt: section.settings.morning_alt, loading: 'lazy', sizes: '(min-width: 800px) 40vw, 90vw', class: 'ochtend-foto' %}
+    </div>
+  </div>
+</section>
+{% schema %}
+{"name":"Avond naar ochtend","settings":[
+{"type":"header","content":"Avond"},
+{"type":"text","id":"from","label":"Tijd","default":"22:30"},
+{"type":"text","id":"evening_title","label":"Titel"},{"type":"text","id":"evening_text","label":"Tekst"},
+{"type":"image_picker","id":"evening_image","label":"Foto","info":"Staand. Gebruik voor avond en ochtend dezelfde houding en uitsnede."},{"type":"text","id":"evening_alt","label":"Beschrijving van de foto"},
+{"type":"header","content":"Ochtend"},
+{"type":"text","id":"to","label":"Tijd","default":"07:00"},
+{"type":"text","id":"morning_title","label":"Titel"},{"type":"text","id":"morning_text","label":"Tekst"},
+{"type":"image_picker","id":"morning_image","label":"Foto"},{"type":"text","id":"morning_alt","label":"Beschrijving van de foto"}],
+"presets":[{"name":"Avond naar ochtend"}]}
+{% endschema %}

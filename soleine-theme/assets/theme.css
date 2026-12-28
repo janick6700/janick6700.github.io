@@ -1,0 +1,177 @@
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--wit);color:var(--espresso);font:400 17px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.merk,.voet-merk,.klok{font-family:"Tenor Sans",Optima,Candara,sans-serif;font-weight:400;text-wrap:balance;margin:0}
+h1,h2{font-size:clamp(2.1rem,1.4rem + 2.9vw,3.9rem);line-height:1.08;letter-spacing:-.015em}
+h3{font-size:1.45rem;line-height:1.2}
+p{margin:0;text-wrap:pretty}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--bruin);outline-offset:3px}
+main:focus{outline:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:1rem;top:-4rem;z-index:20;background:var(--wit);padding:.75rem 1rem}
+.skip:focus{top:1rem}
+.klein{font-size:.9rem;color:var(--bruin)}
+.groot{font-size:1.35rem}
+.prijs s{color:var(--bruin);margin-right:.4em}
+.knop{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:.75rem 1.9rem;border:0;border-radius:99px;background:var(--espresso);color:var(--wit);text-decoration:none;cursor:pointer;transition:background-color .25s}
+.knop:hover{background:var(--bruin)}
+.knop:disabled{background:var(--zand);color:var(--bruin);cursor:not-allowed}
+.breed{width:100%}
+.link{background:none;border:0;padding:.7rem 0;text-decoration:underline;text-underline-offset:.25em;cursor:pointer}
+
+/* Kop en voet */
+div:has(>.kop){position:sticky;top:0;z-index:10}
+.kop{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:72px;padding-inline:clamp(1rem,4vw,3.5rem);background:var(--wit)}
+.merk{font-size:1.85rem;letter-spacing:.02em;line-height:1;text-decoration:none}
+.merk img{max-height:36px;width:auto}
+.kop-mand{justify-self:end;text-decoration:none;padding-block:.7rem}
+.teller{display:inline-grid;place-items:center;min-width:1.5rem;height:1.5rem;margin-left:.4rem;border-radius:99px;background:var(--zand);font-size:.85rem}
+.teller[hidden]{display:none}
+.kop-menu summary{display:inline-block;padding-block:.7rem;cursor:pointer;list-style:none}
+.kop-menu summary::-webkit-details-marker{display:none}
+.kop-menu nav{position:absolute;left:0;right:0;top:100%;display:flex;flex-direction:column;padding:.5rem clamp(1rem,4vw,3.5rem) 2rem;background:var(--wit);border-bottom:1px solid var(--zand)}
+.kop-menu nav a{font:400 1.7rem/1.2 "Tenor Sans",Optima,sans-serif;text-decoration:none;padding-block:.6rem}
+.kop-menu nav a:hover,.kop-mand:hover{color:var(--bruin)}
+.voet{display:grid;gap:1.25rem;padding:clamp(3.5rem,8vw,6rem) clamp(1rem,4vw,3.5rem) 2.5rem;background:var(--linnen)}
+.voet-merk{font-size:clamp(3.4rem,15vw,12rem);line-height:.9;letter-spacing:-.02em}
+.voet nav{display:flex;flex-wrap:wrap;gap:.25rem 1.75rem}
+.voet nav a{padding-block:.6rem;text-decoration:none}
+.voet nav a:hover{text-decoration:underline}
+.voet small{color:var(--bruin);font-size:.9rem}
+.betaal{display:flex;flex-wrap:wrap;gap:.4rem}
+
+/* Openingsbeeld */
+.hero{position:relative;display:grid;min-height:min(calc(100svh - 72px),860px);background:var(--linnen);overflow:clip}
+.hero-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 70%}
+.hero-tekst{position:relative;align-self:center;display:grid;justify-items:start;gap:1.4rem;max-width:33rem;padding:3rem clamp(1rem,7vw,7rem)}
+.hero h1{font-size:clamp(3rem,1.6rem + 5.6vw,6.2rem);line-height:.98}
+.hero p{font-size:1.15rem;max-width:26rem}
+
+/* Avond naar ochtend: --p loopt van 0 naar 1 */
+.nacht{--p:.5;background:color-mix(in oklab,var(--wit) calc(var(--p)*100%),var(--klei))}
+.nacht.loopt{--p:0;height:260vh}
+.nacht-vast{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:clamp(1.5rem,5vw,5rem);min-height:100svh;padding:88px clamp(1rem,7vw,7rem) 2rem}
+.loopt .nacht-vast{position:sticky;top:0;height:100svh}
+.klok{font-size:clamp(5rem,17vw,16rem);line-height:.9;letter-spacing:-.045em;margin-left:-.04em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nacht-regels{display:grid;gap:1.5rem;margin-top:clamp(1rem,3vw,2.5rem)}
+.nacht-regels h2{font-size:clamp(1.6rem,1.2rem + 1.4vw,2.5rem);margin-bottom:.35rem}
+.loopt .nacht-regels>*{grid-area:1/1}
+.loopt .avond{opacity:clamp(0,calc(3 - var(--p)*6),1)}
+.loopt .ochtend{opacity:clamp(0,calc(var(--p)*6 - 3),1)}
+.nacht-beeld{position:relative;justify-self:end;height:min(78svh,820px);aspect-ratio:9/14;max-width:100%;overflow:clip;border-radius:999px 999px 0 0}
+.nacht-beeld img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ochtend-foto{clip-path:inset(calc((1 - var(--p))*100%) 0 0 0)}
+
+/* Foto met tekst */
+.uitgelicht{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}
+.uitgelicht.tint{background:var(--linnen)}
+.uitgelicht.om .uitgelicht-foto{order:2}
+.uitgelicht-foto img{width:100%;aspect-ratio:1;object-fit:cover}
+.uitgelicht-tekst{display:grid;justify-items:start;gap:1.1rem;max-width:36rem;padding:clamp(2.5rem,6vw,6rem) clamp(1rem,7vw,7rem)}
+.uitgelicht-tekst .knop{margin-top:.6rem}
+
+/* Materiaal */
+.materiaal{position:relative;display:grid;align-items:end;height:clamp(420px,62vw,800px);overflow:clip}
+.materiaal img{position:absolute;inset:-12% 0;width:100%;height:124%;object-fit:cover}
+.materiaal div{position:relative;display:grid;gap:.6rem;max-width:34rem;margin:clamp(1rem,4vw,3.5rem);padding:clamp(1.5rem,3vw,2.5rem);background:var(--wit)}
+.materiaal h2{font-size:clamp(1.8rem,1.3rem + 1.8vw,2.9rem)}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+  .materiaal img{animation:schuif linear both;animation-timeline:view()}
+  @keyframes schuif{from{transform:translateY(-8%)}to{transform:translateY(8%)}}
+}}
+
+/* Stappen */
+.stappen{padding-block:clamp(4rem,9vw,8rem)}
+.stappen h2{padding-inline:clamp(1rem,4vw,3.5rem);margin-bottom:clamp(1.75rem,4vw,3.5rem)}
+.stappen ol{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:clamp(.75rem,1.5vw,1.5rem);margin:0;padding:0 clamp(1rem,4vw,3.5rem);list-style:none;counter-reset:stap}
+.stappen li{counter-increment:stap}
+.stappen img{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--linnen)}
+.stappen h3{margin:1.1rem 0 .35rem}
+.stappen h3::before{content:counter(stap) ". "}
+.stappen li p{color:var(--bruin);max-width:19rem}
+
+/* Vragen en uitklapteksten */
+.vragen{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:2rem clamp(2rem,6vw,6rem);padding:clamp(4rem,9vw,8rem) clamp(1rem,4vw,3.5rem)}
+main details{border-bottom:1px solid var(--zand)}
+main summary{display:flex;justify-content:space-between;gap:1rem;padding-block:1.15rem;cursor:pointer;list-style:none}
+main summary::-webkit-details-marker{display:none}
+main summary::after{content:"+";font-size:1.4rem;line-height:1.15;color:var(--bruin)}
+main details[open] summary::after{content:"\2212"}
+main details>:last-child:not(summary){margin:0 0 1.4rem}
+main details ul{padding-left:1.1rem}
+.vragen p{max-width:34rem;color:var(--bruin)}
+
+/* Productpagina */
+.product{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(1.5rem,5vw,5rem);align-items:start;padding:0 clamp(1rem,4vw,3.5rem) clamp(3rem,7vw,6rem) 0}
+.galerij{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.galerij>:first-child{grid-column:1/-1}
+.galerij img{width:100%;aspect-ratio:1;object-fit:cover;background:var(--linnen)}
+.koop{position:sticky;top:88px;display:grid;gap:1rem;padding-top:1.5rem;max-width:32rem}
+.koop h1{font-size:clamp(2.2rem,1.6rem + 1.9vw,3.2rem)}
+.koop .groot+.klein{margin-top:-1rem}
+.koop form{display:grid;gap:1.2rem;margin-block:.5rem}
+.koop fieldset{display:flex;flex-wrap:wrap;gap:.5rem;border:0;margin:0;padding:0}
+.koop legend{padding:0 0 .5rem}
+.koop fieldset input{position:absolute;opacity:0}
+.koop fieldset label{display:grid;place-items:center;min-height:48px;padding:.5rem 1.3rem;border:1px solid var(--zand);border-radius:99px;cursor:pointer}
+.koop fieldset label:hover{border-color:var(--bruin)}
+.koop fieldset input:checked+label{border-color:var(--espresso);box-shadow:inset 0 0 0 1px var(--espresso)}
+.koop fieldset input:focus-visible+label{outline:2px solid var(--bruin);outline-offset:3px}
+.koop fieldset label.op{color:var(--bruin);text-decoration:line-through}
+.aantal{display:flex;align-items:center;gap:1rem}
+input[type=number],input[type=search],input[type=password],select{min-height:48px;padding:.4rem .9rem;border:1px solid var(--klei);border-radius:8px;background:var(--wit)}
+input[type=number]{width:5rem}
+.koopbalk{position:fixed;inset:auto 0 0;z-index:9;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom,0px));background:var(--wit);border-top:1px solid var(--zand)}
+.koopbalk[hidden]{display:none}
+.koopbalk>span{display:grid;line-height:1.3}
+.errors{color:#8c2f1b}
+
+/* Winkelmand, lijsten en leespagina's */
+.mand,.lijst,.lees{padding:clamp(2rem,5vw,4.5rem) clamp(1rem,4vw,3.5rem) clamp(4rem,9vw,8rem)}
+.mand,.lees{max-width:56rem;margin-inline:auto}
+.mand>*+*,.lees>*+*,.lijst>*+*{margin-top:1.5rem}
+.regel{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:1.25rem;padding-block:1.25rem;border-bottom:1px solid var(--zand)}
+.regel img{width:110px;aspect-ratio:1;object-fit:cover;background:var(--linnen)}
+.regel input{margin:.7rem 1rem 0 0}
+.totaal{display:grid;gap:.6rem;max-width:24rem;margin:1.5rem 0 0 auto}
+.totaal .link{justify-self:start}
+.totaal .groot{display:flex;justify-content:space-between}
+.kaarten{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:clamp(1.5rem,3vw,2.5rem) clamp(.75rem,1.5vw,1.5rem)}
+.kaart{text-decoration:none}
+.kaart-foto{display:block;overflow:clip;background:var(--linnen);aspect-ratio:4/5}
+.kaart-foto img{width:100%;height:100%;object-fit:cover}
+.kaart-tekst{display:flex;justify-content:space-between;gap:1rem;padding-top:.8rem}
+.kaart:hover .kaart-tekst>:first-child{text-decoration:underline;text-underline-offset:.25em}
+.zoek{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+.zoek label{width:100%}
+.zoek input{flex:1 1 14rem;max-width:30rem}
+.paginering{display:flex;gap:1.5rem;justify-content:center;padding-top:2.5rem}
+
+@media (max-width:799px){
+  .hero{min-height:min(calc(100svh - 72px),760px)}
+  .hero-foto{object-position:70% 100%}
+  .hero-tekst{align-self:start;padding-top:2.25rem;gap:1.1rem}
+  .hero p{max-width:14.5rem}
+  .nacht-vast{grid-template-columns:minmax(0,1fr);align-content:center;gap:1.25rem;padding-bottom:1.25rem}
+  .nacht-beeld{order:-1;justify-self:center;height:52svh}
+  .klok{font-size:clamp(4.6rem,25vw,8rem)}
+  .nacht-regels{margin-top:.75rem}
+  .uitgelicht{grid-template-columns:minmax(0,1fr)}
+  .uitgelicht.om .uitgelicht-foto{order:0}
+  .uitgelicht-tekst{padding-block:2rem 4rem}
+  .stappen ol{grid-auto-columns:74%;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:1rem;scrollbar-width:none}
+  .stappen li{scroll-snap-align:start}
+  .vragen{grid-template-columns:minmax(0,1fr)}
+  .product{grid-template-columns:minmax(0,1fr);padding:0 0 4rem}
+  .galerij{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .galerij>*{flex:0 0 88%;scroll-snap-align:start}
+  .koop{position:static;padding:0 1rem;max-width:none}
+  .regel{grid-template-columns:84px minmax(0,1fr) auto;gap:.9rem}
+  .regel img{width:84px}
+  .totaal{max-width:none}
+}
+@media (min-width:800px){.koopbalk{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.knop{transition:none}}

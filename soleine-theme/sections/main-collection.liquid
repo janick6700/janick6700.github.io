@@ -1,0 +1,9 @@
+<section class="lijst">
+  <h1>{% if collection.handle == 'all' %}{{ 'collection.all' | t }}{% else %}{{ collection.title }}{% endif %}</h1>
+  {{ collection.description }}
+  {%- paginate collection.products by 24 -%}
+    <div class="kaarten">{% for product in collection.products %}{% render 'kaart', product: product %}{% else %}<p>{{ 'collection.empty' | t }}</p>{% endfor %}</div>
+    {% render 'paginering', paginate: paginate %}
+  {%- endpaginate -%}
+</section>
+{% schema %}{"name":"Collectie","settings":[]}{% endschema %}

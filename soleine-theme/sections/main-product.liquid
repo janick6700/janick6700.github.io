@@ -1,0 +1,58 @@
+{%- assign variant = product.selected_or_first_available_variant -%}
+<section class="product" data-product>
+  <div class="galerij" role="region" aria-label="{{ 'product.photos' | t: title: product.title | escape }}" tabindex="0">
+    {%- for media in product.media -%}
+      {%- if media.media_type == 'image' -%}
+        {%- if forloop.first -%}{%- assign loading = 'eager' -%}{%- else -%}{%- assign loading = 'lazy' -%}{%- endif -%}
+        <div data-media="{{ media.id }}">{{ media | image_url: width: 1600 | image_tag: widths: '400,700,1000,1600', sizes: '(min-width: 800px) 55vw, 100vw', loading: loading }}</div>
+      {%- else -%}
+        <div data-media="{{ media.id }}">{{ media | media_tag }}</div>
+      {%- endif -%}
+    {%- else -%}
+      <div>{% render 'foto', fallback: 'foto-set.jpg', width: 1000, height: 1000, alt: product.title, loading: 'eager' %}</div>
+    {%- endfor -%}
+  </div>
+  <div class="koop">
+    <h1>{{ product.title }}</h1>
+    <p class="groot" data-prijs>{% render 'prijs', item: variant %}</p>
+    <p class="klein">{{ 'product.taxes' | t }}</p>
+    {% if section.settings.lead != blank %}<p>{{ section.settings.lead }}</p>{% endif %}
+    {%- form 'product', product, id: 'koop-formulier' -%}
+      {{ form.errors | default_errors }}
+      {%- unless product.has_only_default_variant -%}
+        {%- for option in product.options_with_values -%}
+        <fieldset>
+          <legend>{{ option.name }}</legend>
+          {%- for value in option.values -%}
+            {%- assign oid = 'optie-' | append: option.position | append: '-' | append: forloop.index -%}
+            <input type="radio" id="{{ oid }}" name="options[{{ option.name | escape }}]" value="{{ value | escape }}"{% if option.selected_value == value %} checked{% endif %}>
+            <label for="{{ oid }}">{{ value }}</label>
+          {%- endfor -%}
+        </fieldset>
+        {%- endfor -%}
+      {%- endunless -%}
+      <noscript><style>.koop fieldset{display:none}</style>
+        <select name="id">{% for v in product.variants %}<option value="{{ v.id }}"{% unless v.available %} disabled{% endunless %}>{{ v.title }}</option>{% endfor %}</select>
+      </noscript>
+      <input type="hidden" name="id" value="{{ variant.id }}">
+      <div class="aantal"><label for="aantal">{{ 'product.quantity' | t }}</label><input id="aantal" type="number" name="quantity" value="1" min="1" inputmode="numeric"></div>
+      <button class="knop breed" type="submit" name="add"{% unless variant.available %} disabled{% endunless %}>{% if variant.available %}{{ 'product.add' | t }}{% else %}{{ 'product.sold_out' | t }}{% endif %}</button>
+      {% if section.settings.express %}{{ form | payment_button }}{% endif %}
+    {%- endform -%}
+    {% if product.description != blank %}<div class="tekst">{{ product.description }}</div>{% endif %}
+    {%- for block in section.blocks -%}
+      {%- if block.settings.text != blank -%}<details {{ block.shopify_attributes }}><summary>{{ block.settings.title }}</summary>{{ block.settings.text }}</details>{%- endif -%}
+    {%- endfor -%}
+  </div>
+  <div class="koopbalk" data-koopbalk hidden>
+    <span><span>{{ product.title }}</span><span data-prijs>{% render 'prijs', item: variant %}</span></span>
+    <button class="knop" type="submit" form="koop-formulier"{% unless variant.available %} disabled{% endunless %}>{{ 'product.add' | t }}</button>
+  </div>
+  <script type="application/json" data-varianten>[{% for v in product.variants %}{"id":{{ v.id }},"options":{{ v.options | json }},"available":{{ v.available }},"media":{{ v.featured_media.id | json }},"prijs":{% capture h %}{% render 'prijs', item: v %}{% endcapture %}{{ h | json }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
+  <script type="application/json" data-woorden>{"add":{{ 'product.add' | t | json }},"sold_out":{{ 'product.sold_out' | t | json }},"unavailable":{{ 'product.unavailable' | t | json }}}</script>
+</section>
+<script type="application/ld+json">{{ product | structured_data }}</script>
+{% schema %}
+{"name":"Product","settings":[{"type":"textarea","id":"lead","label":"Korte tekst onder de prijs"},{"type":"checkbox","id":"express","label":"Snelle betaalknop tonen","default":true}],
+"blocks":[{"type":"info","name":"Uitklaptekst","settings":[{"type":"text","id":"title","label":"Titel"},{"type":"richtext","id":"text","label":"Tekst"}]}]}
+{% endschema %}

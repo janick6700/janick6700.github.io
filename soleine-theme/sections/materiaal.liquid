@@ -1,0 +1,7 @@
+<section class="materiaal">
+  {% render 'foto', image: section.settings.image, fallback: 'foto-satijn.jpg', width: 1024, height: 1024, alt: section.settings.alt, loading: 'lazy', sizes: '100vw' %}
+  <div><h2>{{ section.settings.heading }}</h2><p>{{ section.settings.text }}</p></div>
+</section>
+{% schema %}
+{"name":"Materiaal","settings":[{"type":"image_picker","id":"image","label":"Foto"},{"type":"text","id":"alt","label":"Beschrijving van de foto"},{"type":"text","id":"heading","label":"Titel"},{"type":"textarea","id":"text","label":"Tekst"}],"presets":[{"name":"Materiaal"}]}
+{% endschema %}
