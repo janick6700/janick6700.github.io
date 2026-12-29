@@ -3,6 +3,7 @@
   {% if section.settings.text != blank %}<p class="voet-tekst">{{ section.settings.text }}</p>{% endif %}
   <nav aria-label="{{ shop.name }}">
     {%- for link in section.settings.menu.links -%}<a href="{{ link.url }}">{{ link.title }}</a>{%- endfor -%}
+    {%- for policy in shop.policies -%}<a href="{{ policy.url }}">{{ policy.title }}</a>{%- endfor -%}
     {%- if settings.instagram != blank -%}<a href="{{ settings.instagram }}">Instagram</a>{%- endif -%}
     {%- if settings.tiktok != blank -%}<a href="{{ settings.tiktok }}">TikTok</a>{%- endif -%}
   </nav>
